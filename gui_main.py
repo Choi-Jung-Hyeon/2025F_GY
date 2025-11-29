@@ -5,8 +5,26 @@
 
 import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext
+import platform
 import config
 import logic
+
+
+def get_korean_font():
+    """운영체제별 한글 폰트 자동 선택"""
+    system = platform.system()
+    
+    if system == 'Windows':
+        # Windows 한글 폰트 우선순위
+        fonts = ['맑은 고딕', 'Malgun Gothic', 'Gulim', 'Dotum']
+    elif system == 'Darwin':  # macOS
+        fonts = ['AppleGothic', 'AppleSDGothicNeo', 'NanumGothic']
+    else:  # Linux
+        fonts = ['NanumGothic', 'UnDotum', 'NanumBarunGothic']
+    
+    # 사용 가능한 첫 번째 폰트 반환 (기본값: 첫 번째)
+    return fonts[0]
+
 
 class GraduationDiagnosisApp:
     """졸업요건 진단 GUI 애플리케이션"""
@@ -16,6 +34,21 @@ class GraduationDiagnosisApp:
         self.root.title("연세대학교 사회환경시스템공학과 1학년 진단기")
         self.root.geometry("800x700")
         self.root.resizable(False, False)
+        
+        # 한글 폰트 설정
+        self.korean_font = get_korean_font()
+        self.title_font = (self.korean_font, 16, "bold")
+        self.normal_font = (self.korean_font, 10)
+        self.button_font = (self.korean_font, 14, "bold")
+        
+        # ttk 스타일 설정 (한글 폰트 적용)
+        style = ttk.Style()
+        style.configure('.', font=self.normal_font)
+        style.configure('TLabel', font=self.normal_font)
+        style.configure('TButton', font=self.normal_font)
+        style.configure('TCheckbutton', font=self.normal_font)
+        style.configure('TRadiobutton', font=self.normal_font)
+        style.configure('TLabelframe.Label', font=self.normal_font)
         
         # 체크박스 상태를 저장할 딕셔너리
         self.course_vars = {}
@@ -34,7 +67,7 @@ class GraduationDiagnosisApp:
         title_label = ttk.Label(
             main_frame, 
             text="🎓 건설환경공학과 새내기 졸업요건 진단기",
-            font=("맑은 고딕", 16, "bold")
+            font=self.title_font
         )
         title_label.grid(row=0, column=0, columnspan=2, pady=10)
         
@@ -132,7 +165,7 @@ class GraduationDiagnosisApp:
             main_frame,
             text="🚀 졸업 요건 진단하기",
             command=self.run_diagnosis,
-            font=("맑은 고딕", 14, "bold"),
+            font=self.button_font,
             bg="#4472C4",
             fg="white",
             height=2,
@@ -148,7 +181,7 @@ class GraduationDiagnosisApp:
             result_frame, 
             width=85, 
             height=12,
-            font=("맑은 고딕", 10),
+            font=self.normal_font,
             wrap=tk.WORD
         )
         self.result_text.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
