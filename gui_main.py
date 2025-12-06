@@ -25,8 +25,8 @@ class GraduationDiagnosisApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Yonsei University - Civil & Environmental Engineering Freshman Diagnosis System")
-        self.root.geometry("900x800")
-        self.root.resizable(False, False)
+        self.root.geometry("1050x1000")
+        self.root.resizable(True, True)
         
         # Set color theme
         self.root.configure(bg='white')
@@ -88,7 +88,7 @@ class GraduationDiagnosisApp:
         # 1. Title Label (Large, Royal Blue)
         title_label = tk.Label(
             main_frame,
-            text="🎓 Yonsei University",
+            text="Yonsei University",
             font=("Arial", 16, "bold"),
             fg=YONSEI_BLUE,
             bg='white'
@@ -123,7 +123,7 @@ class GraduationDiagnosisApp:
         course_main_frame.grid(row=3, column=0, columnspan=2, sticky=(tk.W, tk.E, tk.N, tk.S), pady=5)
         
         # Create scrollable canvas
-        canvas = tk.Canvas(course_main_frame, height=250, bg='white', highlightthickness=0)
+        canvas = tk.Canvas(course_main_frame, height=400, bg='white', highlightthickness=0)
         scrollbar = ttk.Scrollbar(course_main_frame, orient="vertical", command=canvas.yview)
         scrollable_frame = ttk.Frame(canvas)
         
@@ -164,7 +164,7 @@ class GraduationDiagnosisApp:
         # Load Sample Data Button
         load_btn = tk.Button(
             quick_frame,
-            text="📋 Load Sample Data",
+            text="Load Sample Data",
             command=self.load_sample_courses,
             font=self.normal_font,
             bg='white',
@@ -180,7 +180,7 @@ class GraduationDiagnosisApp:
         # Clear All Button
         clear_btn = tk.Button(
             quick_frame,
-            text="🗑️ Clear All",
+            text="Clear All",
             command=self.clear_all_courses,
             font=self.normal_font,
             bg='white',
@@ -196,7 +196,7 @@ class GraduationDiagnosisApp:
         # Save Button (NEW FEATURE)
         save_btn = tk.Button(
             quick_frame,
-            text="💾 Save Progress",
+            text="Save Progress",
             command=self.save_courses,
             font=self.normal_font,
             bg=YONSEI_LIGHT_BLUE,
@@ -212,7 +212,7 @@ class GraduationDiagnosisApp:
         # 6. Main Diagnosis Button (Large, Eye-catching with Royal Blue)
         diagnose_btn = tk.Button(
             main_frame,
-            text="🚀 RUN GRADUATION REQUIREMENTS DIAGNOSIS",
+            text="RUN GRADUATION REQUIREMENTS DIAGNOSIS",
             command=self.run_diagnosis,
             font=("Arial", 14, "bold"),
             bg=YONSEI_BLUE,
@@ -227,13 +227,13 @@ class GraduationDiagnosisApp:
         diagnose_btn.grid(row=6, column=0, columnspan=2, pady=15, sticky=(tk.W, tk.E))
         
         # 7. Results Display Area
-        result_frame = ttk.LabelFrame(main_frame, text="📊 Diagnosis Results", padding="15")
+        result_frame = ttk.LabelFrame(main_frame, text="Diagnosis Results", padding="15")
         result_frame.grid(row=7, column=0, columnspan=2, sticky=(tk.W, tk.E, tk.N, tk.S), pady=5)
         
         self.result_text = scrolledtext.ScrolledText(
             result_frame,
-            width=95,
-            height=15,
+            width=100,
+            height=20,
             font=("Courier New", 9),
             wrap=tk.WORD,
             bg='#F8F9FA',
@@ -359,8 +359,8 @@ class GraduationDiagnosisApp:
             
             # Show notification
             self.result_text.insert(1.0, 
-                f"📁 Previously saved data loaded automatically.\n"
-                f"   ({len(data.get('selected_courses', []))} courses loaded)\n\n"
+                f"[INFO] Previously saved data loaded automatically.\n"
+                f"        ({len(data.get('selected_courses', []))} courses loaded)\n\n"
                 f"You can modify selections and run diagnosis.\n"
                 f"{'-'*50}\n\n"
             )
@@ -403,12 +403,12 @@ class GraduationDiagnosisApp:
         # Additional warning popup if major foundation course not taken
         if not any(course in selected_courses for course in config.MAJOR_FOUNDATION):
             messagebox.showwarning(
-                "🚨 CRITICAL WARNING",
+                "CRITICAL WARNING",
                 f"{name}!\n\n"
-                f"🚨 YOU HAVE NOT TAKEN ANY MAJOR FOUNDATION COURSES! 🚨\n\n"
+                f"*** YOU HAVE NOT TAKEN ANY MAJOR FOUNDATION COURSES! ***\n\n"
                 f"You MUST take at least ONE of the following:\n"
-                f"• Social Environment Megastructure Planning\n"
-                f"• Engineering Basic Design\n\n"
+                f"- Social Environment Megastructure Planning\n"
+                f"- Engineering Basic Design\n\n"
                 f"Please complete this before entering Sophomore year!"
             )
 

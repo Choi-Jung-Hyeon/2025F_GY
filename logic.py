@@ -44,10 +44,10 @@ def check_major_foundation(courses):
     taken = courses & config.MAJOR_FOUNDATION
     
     if taken:
-        return True, f"✓ Completed: {', '.join(taken)}"
+        return True, f"[OK] Completed: {', '.join(taken)}"
     else:
         missing = ', '.join(config.MAJOR_FOUNDATION)
-        return False, f"⚠️ [WARNING] Major foundation course not taken!\nRequired (choose 1): {missing}"
+        return False, f"[WARNING] Major foundation course not taken!\nRequired (choose 1): {missing}"
 
 
 def check_bsm(courses):
@@ -80,10 +80,10 @@ def check_general_education(courses):
         taken = [course for course in options if course in courses]
         
         if taken:
-            messages.append(f"✓ {category}: {taken[0]}")
+            messages.append(f"[OK] {category}: {taken[0]}")
             results[category] = True
         else:
-            messages.append(f"✗ {category}: Not taken")
+            messages.append(f"[NOT TAKEN] {category}: Not taken")
             results[category] = False
     
     return results, '\n'.join(messages)
@@ -102,24 +102,24 @@ def check_transfer_major(courses, target_major):
     result += f"Completed: {len(taken)}\n\n"
     
     if taken:
-        result += f"✓ Completed: {', '.join(taken)}\n"
+        result += f"[OK] Completed: {', '.join(taken)}\n"
     if missing:
-        result += f"✗ Not taken: {', '.join(missing)}"
+        result += f"[NOT TAKEN] Not taken: {', '.join(missing)}"
     
     return len(taken), result
 
 
 def get_sophomore_guide():
     """Generate sophomore year guide"""
-    result = "🚀 [Sophomore Year Preview]\n\n"
+    result = "[Sophomore Year Preview]\n\n"
     result += "Core courses for Civil & Environmental Engineering:\n"
     
     for course in config.SOPHOMORE_GUIDE['required']:
-        result += f"  📌 {course}\n"
+        result += f"  * {course}\n"
     
     result += "\nAdvanced Mathematics:\n"
     for course in config.SOPHOMORE_GUIDE['math_advanced']:
-        result += f"  📐 {course}\n"
+        result += f"  * {course}\n"
     
     result += "\nImportant Notes:\n"
     for tip in config.SOPHOMORE_GUIDE['tips']:
@@ -182,17 +182,17 @@ def generate_diagnosis(student_name, student_id, selected_courses, target_major=
     warnings = []
     
     if not major_ok:
-        warnings.append("🚨 Major foundation course not taken (CRITICAL!)")
+        warnings.append("*** Major foundation course not taken (CRITICAL!)")
     if not bsm_ok:
-        warnings.append(f"⚠️ BSM recommended credits not met")
+        warnings.append(f"[WARNING] BSM recommended credits not met")
     if not all(general_results.values()):
         missing = [k for k, v in general_results.items() if not v]
-        warnings.append(f"⚠️ Required general education not taken: {', '.join(missing)}")
+        warnings.append(f"[WARNING] Required general education not taken: {', '.join(missing)}")
     
     if warnings:
         result += '\n'.join(warnings)
     else:
-        result += "✓ All requirements met!"
+        result += "[OK] All requirements met!"
     
     result += "\n\n"
     

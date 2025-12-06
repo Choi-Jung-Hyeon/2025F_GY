@@ -152,9 +152,9 @@ SOPHOMORE_GUIDE = {
         'Computer Applications'
     ],
     'tips': [
-        '💡 Statics is REQUIRED in Sophomore Year Semester 1.',
-        '💡 Without Statics, you CANNOT take Materials Mechanics in Semester 2.',
-        '💡 Make Statics your TOP PRIORITY during course registration!'
+        '[NOTE] Statics is REQUIRED in Sophomore Year Semester 1.',
+        '[NOTE] Without Statics, you CANNOT take Materials Mechanics in Semester 2.',
+        '[NOTE] Make Statics your TOP PRIORITY during course registration!'
     ]
 }
 
