@@ -1,161 +1,208 @@
-# 건설환경공학과 졸업요건 데이터 모듈
-# 25학번 기준 데이터
+# Civil and Environmental Engineering Graduation Requirements
+# Data Module for Class of 2025
 
-# 전공기초 필수과목 (둘 중 하나 필수)
+# Major Foundation Courses (Must take at least 1)
 MAJOR_FOUNDATION = {
-    '사회환경메가스트럭처기획',
-    '공학기초설계'
+    'Social Environment Megastructure Planning',
+    'Engineering Basic Design'
 }
 
-# 공학기초(BSM) 영역별 필수과목
+# BSM (Basic Science & Mathematics) Courses by Category
 BSM_MATH = {
-    '공학수학(1)', 
-    '공학수학(2)',
-    '선형대수',
-    '미분방정식',
-    '확률및통계'
+    'Engineering Mathematics(1)', 
+    'Engineering Mathematics(2)',
+    'Linear Algebra',
+    'Differential Equations',
+    'Probability and Statistics'
 }
 
 BSM_SCIENCE = {
-    '일반물리학(1)',
-    '일반물리학(2)', 
-    '물리학실험(1)',
-    '물리학실험(2)',
-    '일반화학(1)',
-    '일반화학(2)',
-    '화학실험(1)',
-    '화학실험(2)',
-    '일반생물학(1)',
-    '일반생물학(2)',
-    '생물학실험(1)',
-    '생물학실험(2)'
+    'General Physics(1)',
+    'General Physics(2)', 
+    'Physics Lab(1)',
+    'Physics Lab(2)',
+    'General Chemistry(1)',
+    'General Chemistry(2)',
+    'Chemistry Lab(1)',
+    'Chemistry Lab(2)',
+    'General Biology(1)',
+    'General Biology(2)',
+    'Biology Lab(1)',
+    'Biology Lab(2)'
 }
 
 BSM_INFO = {
-    '공학정보처리',
-    '컴퓨터프로그래밍',
-    '데이터과학입문'
+    'Engineering Information Processing',
+    'Computer Programming',
+    'Introduction to Data Science'
 }
 
-# 필수교양
+# Required General Education
 REQUIRED_GENERAL = {
-    '글쓰기': ['글쓰기', '고급글쓰기'],
-    '영어': ['대학영어', '고급영어'],
-    '기독교': ['기독교와현대사회', '신앙과학문']
+    'Writing': ['Writing', 'Advanced Writing'],
+    'English': ['College English', 'Advanced English'],
+    'Christianity': ['Christianity and Modern Society', 'Faith and Learning']
 }
 
-# 전과/복전 필수 이수 과목 (예시)
+# Transfer/Double Major Required Courses
 TRANSFER_REQUIRED = {
-    '도시공학': ['도시계획론', '도시설계', '교통공학'],
-    '건축공학': ['건축구조', '건축계획', '건축시공'],
-    '통합디자인': ['통합디자인기초', '디자인스튜디오', '디자인사고']
+    'Urban Planning': ['Urban Planning Theory', 'Urban Design', 'Transportation Engineering'],
+    'Architecture': ['Architectural Structure', 'Architectural Planning', 'Construction Management'],
+    'Integrated Design': ['Integrated Design Basics', 'Design Studio', 'Design Thinking']
 }
 
-# 이가영 학생의 수강 이력
+# Student Sample Data (Lee Gayoung)
 STUDENT_DATA = {
-    'name': '이가영',
+    'name': 'Lee Gayoung',
     'student_id': '2025',
     'courses': {
-        '1학기': [
-            '공학수학(1)',
-            '일반물리학(1)',
-            '물리학실험(1)',
-            '대학영어',
-            '기독교와현대사회',
-            '통합디자인기초',
+        'Semester 1': [
+            'Engineering Mathematics(1)',
+            'General Physics(1)',
+            'Physics Lab(1)',
+            'College English',
+            'Christianity and Modern Society',
+            'Integrated Design Basics',
             'RC101'
         ],
-        '2학기': [
-            '공학수학(2)',
-            '일반생물학(1)',
-            '공학정보처리',
-            '글쓰기',
-            '선형대수'
+        'Semester 2': [
+            'Engineering Mathematics(2)',
+            'General Biology(1)',
+            'Engineering Information Processing',
+            'Writing',
+            'Linear Algebra'
         ]
     }
 }
 
-# 졸업 최소 학점 요건
+# Graduation Credit Requirements
 GRADUATION_CREDITS = {
-    '전공': 65,
-    '교양': 39,
-    '총학점': 130
+    'Major': 65,
+    'General': 39,
+    'Total': 130
 }
 
-# 과목별 학점 정보 (학점 계산용)
+# Course Credit Information
 COURSE_CREDITS = {
-    # 수학 영역
-    '공학수학(1)': 3,
-    '공학수학(2)': 3,
-    '선형대수': 3,
-    '미분방정식': 3,
-    '확률및통계': 3,
+    # Math Area
+    'Engineering Mathematics(1)': 3,
+    'Engineering Mathematics(2)': 3,
+    'Linear Algebra': 3,
+    'Differential Equations': 3,
+    'Probability and Statistics': 3,
     
-    # 과학 영역
-    '일반물리학(1)': 3,
-    '일반물리학(2)': 3,
-    '물리학실험(1)': 1,
-    '물리학실험(2)': 1,
-    '일반화학(1)': 3,
-    '일반화학(2)': 3,
-    '화학실험(1)': 1,
-    '화학실험(2)': 1,
-    '일반생물학(1)': 3,
-    '일반생물학(2)': 3,
-    '생물학실험(1)': 1,
-    '생물학실험(2)': 1,
+    # Science Area
+    'General Physics(1)': 3,
+    'General Physics(2)': 3,
+    'Physics Lab(1)': 1,
+    'Physics Lab(2)': 1,
+    'General Chemistry(1)': 3,
+    'General Chemistry(2)': 3,
+    'Chemistry Lab(1)': 1,
+    'Chemistry Lab(2)': 1,
+    'General Biology(1)': 3,
+    'General Biology(2)': 3,
+    'Biology Lab(1)': 1,
+    'Biology Lab(2)': 1,
     
-    # 정보 영역
-    '공학정보처리': 3,
-    '컴퓨터프로그래밍': 3,
-    '데이터과학입문': 3,
+    # Information Area
+    'Engineering Information Processing': 3,
+    'Computer Programming': 3,
+    'Introduction to Data Science': 3,
     
-    # 전공기초
-    '사회환경메가스트럭처기획': 3,
-    '공학기초설계': 3,
+    # Major Foundation
+    'Social Environment Megastructure Planning': 3,
+    'Engineering Basic Design': 3,
     
-    # 교양
-    '글쓰기': 3,
-    '고급글쓰기': 3,
-    '대학영어': 2,
-    '고급영어': 2,
-    '기독교와현대사회': 3,
-    '신앙과학문': 3,
+    # General Education
+    'Writing': 3,
+    'Advanced Writing': 3,
+    'College English': 2,
+    'Advanced English': 2,
+    'Christianity and Modern Society': 3,
+    'Faith and Learning': 3,
     
-    # 기타
+    # Others
     'RC101': 1,
-    '통합디자인기초': 3,
-    '패션일러스트레이션': 3,
-    '현대사회의이해': 3,
-    '심리학개론': 3,
-    '네온재실사업': 3,
-    '채플(A)': 0.5,
-    '소통홍보국회의': 1,
+    'Integrated Design Basics': 3,
+    'Fashion Illustration': 3,
+    'Understanding Modern Society': 3,
+    'Introduction to Psychology': 3,
+    'Chapel(A)': 0.5,
 }
 
-# 기본 학점 (위에 없는 과목들)
+# Default credit for unlisted courses
 DEFAULT_CREDIT = 3
 
-# BSM(공학기초) 권장 학점
+# BSM Recommended Credits
 BSM_RECOMMENDED = {
-    '수학': 6,  # 1학년 권장 (공학수학1, 2)
-    '과학': 6,  # 1학년 권장 (물리/화학/생물 중 택2)
-    '정보': 3   # 공학정보처리
+    'Math': 6,      # Freshman year recommended (Eng Math 1, 2)
+    'Science': 6,   # Freshman year recommended (Choose 2 from Physics/Chemistry/Biology)
+    'Info': 3       # Engineering Information Processing
 }
 
-# 2학년 진입 가이드
+# Sophomore Year Guide
 SOPHOMORE_GUIDE = {
     'required': [
-        '역학과재료의공학적이해(정역학)',
-        '기초유체역학'
+        'Engineering Understanding of Mechanics and Materials (Statics)',
+        'Fluid Mechanics'
     ],
     'math_advanced': [
-        '수치해석',
-        '전산응용'
+        'Numerical Analysis',
+        'Computer Applications'
     ],
     'tips': [
-        '💡 2학년 1학기에는 "정역학"을 필수로 들어야 합니다.',
-        '💡 정역학을 안 들으면 2학기 "재료역학"을 수강할 수 없습니다.',
-        '💡 수강신청 시 정역학을 최우선 순위로!'
+        '💡 Statics is REQUIRED in Sophomore Year Semester 1.',
+        '💡 Without Statics, you CANNOT take Materials Mechanics in Semester 2.',
+        '💡 Make Statics your TOP PRIORITY during course registration!'
+    ]
+}
+
+# Course Categories for GUI Grouping
+COURSE_CATEGORIES = {
+    'Required Foundation': [
+        'Christianity and Modern Society',
+        'Faith and Learning',
+        'Writing',
+        'Advanced Writing',
+        'College English',
+        'Advanced English',
+        'RC101'
+    ],
+    'BSM - Mathematics': [
+        'Engineering Mathematics(1)',
+        'Engineering Mathematics(2)',
+        'Linear Algebra',
+        'Differential Equations',
+        'Probability and Statistics'
+    ],
+    'BSM - Science': [
+        'General Physics(1)',
+        'General Physics(2)',
+        'Physics Lab(1)',
+        'Physics Lab(2)',
+        'General Chemistry(1)',
+        'General Chemistry(2)',
+        'Chemistry Lab(1)',
+        'Chemistry Lab(2)',
+        'General Biology(1)',
+        'General Biology(2)',
+        'Biology Lab(1)',
+        'Biology Lab(2)'
+    ],
+    'BSM - Information': [
+        'Engineering Information Processing',
+        'Computer Programming',
+        'Introduction to Data Science'
+    ],
+    'Major Foundation': [
+        'Social Environment Megastructure Planning',
+        'Engineering Basic Design'
+    ],
+    'Other Courses': [
+        'Integrated Design Basics',
+        'Fashion Illustration',
+        'Understanding Modern Society',
+        'Introduction to Psychology'
     ]
 }

@@ -1,6 +1,6 @@
 """
-졸업요건 진단 로직 모듈
-UI와 분리된 순수 계산 함수들
+Graduation Requirements Diagnosis Logic Module
+Pure calculation functions separated from UI
 """
 
 import config
@@ -8,10 +8,10 @@ import config
 
 def calculate_credits(courses):
     """
-    수강 과목 리스트를 받아 총 학점 및 영역별 학점 계산
+    Calculate total and category-specific credits from course list
     
     Returns:
-        dict: {'total': 총학점, 'math': 수학학점, 'science': 과학학점, 'info': 정보학점}
+        dict: {'total': total_credits, 'math': math_credits, 'science': science_credits, 'info': info_credits}
     """
     total = 0
     math = 0
@@ -19,11 +19,11 @@ def calculate_credits(courses):
     info = 0
     
     for course in courses:
-        # 과목별 학점 가져오기
+        # Get credit for each course
         credit = config.COURSE_CREDITS.get(course, config.DEFAULT_CREDIT)
         total += credit
         
-        # BSM 영역별 학점 집계
+        # Aggregate BSM category credits
         if course in config.BSM_MATH:
             math += credit
         elif course in config.BSM_SCIENCE:
@@ -40,39 +40,39 @@ def calculate_credits(courses):
 
 
 def check_major_foundation(courses):
-    """전공기초 필수과목 이수 여부 확인"""
+    """Check if major foundation courses are completed"""
     taken = courses & config.MAJOR_FOUNDATION
     
     if taken:
-        return True, f"✓ 이수 완료: {', '.join(taken)}"
+        return True, f"✓ Completed: {', '.join(taken)}"
     else:
         missing = ', '.join(config.MAJOR_FOUNDATION)
-        return False, f"⚠️ [경고] 전공기초 과목 미이수!\n필수 과목 (둘 중 1개): {missing}"
+        return False, f"⚠️ [WARNING] Major foundation course not taken!\nRequired (choose 1): {missing}"
 
 
 def check_bsm(courses):
-    """공학기초(BSM) 영역별 이수 현황 분석 - 학점 기반"""
+    """Analyze BSM (Basic Science & Mathematics) completion by credits"""
     credits = calculate_credits(courses)
     
-    result = f"[수학 영역] {credits['math']}학점 (권장 {config.BSM_RECOMMENDED['수학']}학점 이상)\n"
-    result += f"[과학 영역] {credits['science']}학점 (권장 {config.BSM_RECOMMENDED['과학']}학점 이상)\n"
-    result += f"[정보 영역] {credits['info']}학점 (권장 {config.BSM_RECOMMENDED['정보']}학점 이상)\n"
+    result = f"[Mathematics] {credits['math']} credits (Recommended: {config.BSM_RECOMMENDED['Math']}+ credits)\n"
+    result += f"[Science] {credits['science']} credits (Recommended: {config.BSM_RECOMMENDED['Science']}+ credits)\n"
+    result += f"[Information] {credits['info']} credits (Recommended: {config.BSM_RECOMMENDED['Info']}+ credits)\n"
     
     total_bsm = credits['math'] + credits['science'] + credits['info']
-    result += f"\n→ BSM 총 {total_bsm}학점 이수"
+    result += f"\n→ Total BSM: {total_bsm} credits"
     
-    # 권장 학점 충족 여부
+    # Check if recommended credits are met
     is_sufficient = (
-        credits['math'] >= config.BSM_RECOMMENDED['수학'] and
-        credits['science'] >= config.BSM_RECOMMENDED['과학'] and
-        credits['info'] >= config.BSM_RECOMMENDED['정보']
+        credits['math'] >= config.BSM_RECOMMENDED['Math'] and
+        credits['science'] >= config.BSM_RECOMMENDED['Science'] and
+        credits['info'] >= config.BSM_RECOMMENDED['Info']
     )
     
     return total_bsm, result, is_sufficient
 
 
 def check_general_education(courses):
-    """필수 교양 이수 여부 확인"""
+    """Check required general education courses"""
     results = {}
     messages = []
     
@@ -83,45 +83,45 @@ def check_general_education(courses):
             messages.append(f"✓ {category}: {taken[0]}")
             results[category] = True
         else:
-            messages.append(f"✗ {category}: 미이수")
+            messages.append(f"✗ {category}: Not taken")
             results[category] = False
     
     return results, '\n'.join(messages)
 
 
 def check_transfer_major(courses, target_major):
-    """전과/복전 필수과목 확인"""
+    """Check required courses for transfer/double major"""
     if target_major not in config.TRANSFER_REQUIRED:
-        return None, f"'{target_major}' 전공 데이터 없음"
+        return None, f"No data for '{target_major}' major"
     
     required = set(config.TRANSFER_REQUIRED[target_major])
     taken = courses & required
     missing = required - taken
     
-    result = f"필수 과목: {len(required)}개\n"
-    result += f"이수 완료: {len(taken)}개\n\n"
+    result = f"Required courses: {len(required)}\n"
+    result += f"Completed: {len(taken)}\n\n"
     
     if taken:
-        result += f"✓ 이수: {', '.join(taken)}\n"
+        result += f"✓ Completed: {', '.join(taken)}\n"
     if missing:
-        result += f"✗ 미이수: {', '.join(missing)}"
+        result += f"✗ Not taken: {', '.join(missing)}"
     
     return len(taken), result
 
 
 def get_sophomore_guide():
-    """2학년 진입 가이드 생성"""
-    result = "🚀 【2학년 1학기 미리보기】\n\n"
-    result += "건설환경공학 전공을 위한 핵심 과목:\n"
+    """Generate sophomore year guide"""
+    result = "🚀 [Sophomore Year Preview]\n\n"
+    result += "Core courses for Civil & Environmental Engineering:\n"
     
     for course in config.SOPHOMORE_GUIDE['required']:
         result += f"  📌 {course}\n"
     
-    result += "\n수학 심화 과목:\n"
+    result += "\nAdvanced Mathematics:\n"
     for course in config.SOPHOMORE_GUIDE['math_advanced']:
         result += f"  📐 {course}\n"
     
-    result += "\n주의사항:\n"
+    result += "\nImportant Notes:\n"
     for tip in config.SOPHOMORE_GUIDE['tips']:
         result += f"  {tip}\n"
     
@@ -130,76 +130,76 @@ def get_sophomore_guide():
 
 def generate_diagnosis(student_name, student_id, selected_courses, target_major=None):
     """
-    종합 진단 결과 생성
+    Generate comprehensive diagnosis report
     
     Parameters:
-        student_name: 학생 이름
-        student_id: 학번
-        selected_courses: 선택된 과목 리스트
-        target_major: 전과/복전 희망 전공 (선택)
+        student_name: Student name
+        student_id: Student ID
+        selected_courses: List of selected courses
+        target_major: Target major for transfer/double major (optional)
     
     Returns:
-        진단 결과 문자열
+        Diagnosis result string
     """
     courses_set = set(selected_courses)
     
-    # 결과 텍스트 구성
+    # Build result text
     result = f"{'='*50}\n"
-    result += f"  {student_name}({student_id})님의 졸업요건 진단 결과\n"
+    result += f"  Graduation Requirements Diagnosis for {student_name} ({student_id})\n"
     result += f"{'='*50}\n\n"
     
-    # 0. 학점 현황 (신규 추가)
+    # 0. Credit Status
     credits = calculate_credits(selected_courses)
-    result += "【학점 현황】\n"
-    result += f"총 이수 학점: {credits['total']}학점\n"
-    result += f" - 수학: {credits['math']}학점\n"
-    result += f" - 과학: {credits['science']}학점\n"
-    result += f" - 정보: {credits['info']}학점\n\n"
+    result += "[Credit Status]\n"
+    result += f"Total credits earned: {credits['total']} credits\n"
+    result += f" - Mathematics: {credits['math']} credits\n"
+    result += f" - Science: {credits['science']} credits\n"
+    result += f" - Information: {credits['info']} credits\n\n"
     
-    # 1. 전공기초 진단
-    result += "【전공기초 필수과목】\n"
+    # 1. Major Foundation Diagnosis
+    result += "[Major Foundation Courses]\n"
     major_ok, major_msg = check_major_foundation(courses_set)
     result += major_msg + "\n\n"
     
-    # 2. BSM 진단 (학점 기반으로 업데이트)
-    result += "【공학기초(BSM)】\n"
+    # 2. BSM Diagnosis (credit-based)
+    result += "[BSM (Basic Science & Mathematics)]\n"
     bsm_credits, bsm_msg, bsm_ok = check_bsm(courses_set)
     result += bsm_msg + "\n\n"
     
-    # 3. 필수교양 진단
-    result += "【필수 교양】\n"
+    # 3. General Education Diagnosis
+    result += "[Required General Education]\n"
     general_results, general_msg = check_general_education(courses_set)
     result += general_msg + "\n\n"
     
-    # 4. 전과/복전 진단 (선택사항)
-    if target_major and target_major != "전공심화":
-        result += f"【{target_major} 전과/복전】\n"
+    # 4. Transfer/Double Major Diagnosis (optional)
+    if target_major and target_major != "Major Track":
+        result += f"[{target_major} Transfer/Double Major]\n"
         _, transfer_msg = check_transfer_major(courses_set, target_major)
         result += transfer_msg + "\n\n"
     
-    # 5. 종합 경고사항
-    result += "【종합 경고】\n"
+    # 5. Overall Warnings
+    result += "[Overall Warnings]\n"
     warnings = []
     
     if not major_ok:
-        warnings.append("🚨 전공기초 과목 미이수 (매우 중요!)")
+        warnings.append("🚨 Major foundation course not taken (CRITICAL!)")
     if not bsm_ok:
-        warnings.append(f"⚠️ BSM 영역별 권장 학점 미달")
+        warnings.append(f"⚠️ BSM recommended credits not met")
     if not all(general_results.values()):
         missing = [k for k, v in general_results.items() if not v]
-        warnings.append(f"⚠️ 필수교양 미이수: {', '.join(missing)}")
+        warnings.append(f"⚠️ Required general education not taken: {', '.join(missing)}")
     
     if warnings:
         result += '\n'.join(warnings)
     else:
-        result += "✓ 모든 필수 요건 충족!"
+        result += "✓ All requirements met!"
     
     result += "\n\n"
     
-    # 6. 2학년 진입 가이드 (신규 추가)
+    # 6. Sophomore Year Guide
     result += get_sophomore_guide()
     
     result += "\n" + "="*50
-    result += "\n※ 정확한 졸업요건은 학과 사무실에 문의하세요."
+    result += "\n※ For accurate graduation requirements, please consult the department office."
     
     return result
