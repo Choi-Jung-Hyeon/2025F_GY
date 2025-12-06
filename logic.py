@@ -1,8 +1,3 @@
-"""
-Graduation Requirements Diagnosis Logic Module
-Pure calculation functions separated from UI
-"""
-
 import config
 
 

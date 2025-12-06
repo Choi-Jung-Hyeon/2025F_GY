@@ -1,6 +1,3 @@
-# Civil and Environmental Engineering Graduation Requirements
-# Data Module for Class of 2025
-
 # Major Foundation Courses (Must take at least 1)
 MAJOR_FOUNDATION = {
     'Social Environment Megastructure Planning',
