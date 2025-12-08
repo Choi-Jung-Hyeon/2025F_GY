@@ -51,7 +51,7 @@ TRANSFER_REQUIRED = {
 # Student Sample Data (Lee Gayoung)
 STUDENT_DATA = {
     'name': 'Lee Gayoung',
-    'student_id': '2025',
+    'student_id': '2025144087',
     'courses': {
         'Semester 1': [
             'Engineering Mathematics(1)',
