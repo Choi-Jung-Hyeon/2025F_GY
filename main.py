@@ -2,8 +2,8 @@ import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext
 import json
 import os
-import config as config
-import logic as logic
+import config
+import logic
 
 try:
     from PIL import Image, ImageTk
@@ -11,7 +11,6 @@ try:
 except ImportError:
     PIL_AVAILABLE = False
 
-# 연세대학교 브랜드 컬러
 YONSEI_BLUE = "#003976"
 YONSEI_DARK_BLUE = "#002855"
 YONSEI_LIGHT_BLUE = "#0066CC"
@@ -124,7 +123,8 @@ class GraduationDiagnosisApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Yonsei CE - Comprehensive Academic Diagnosis System")
-        self.root.geometry("1200x900")
+        self.root.geometry("1100x850")
+        self.root.minsize(900, 700)  # 최소 크기 설정
         self.root.resizable(True, True)
         self.root.configure(bg='white')
 
@@ -136,12 +136,10 @@ class GraduationDiagnosisApp:
 
         self.setup_styles()
         
-        # 데이터 구조
+        # 데이터 구조 (1학년 대상 - 2개 학기)
         self.semesters_data = {
             'Semester 1': [],
-            'Semester 2': [],
-            'Semester 3': [],
-            'Semester 4': []
+            'Semester 2': []
         }
         
         self.save_file = "academic_data.json"
@@ -168,8 +166,8 @@ class GraduationDiagnosisApp:
         self.root.columnconfigure(0, weight=1)
         self.root.rowconfigure(0, weight=1)
         main_frame.columnconfigure(0, weight=1)
-        main_frame.rowconfigure(3, weight=1)
-        main_frame.rowconfigure(5, weight=1)
+        main_frame.rowconfigure(4, weight=1)  # 2번 박스(semester_frame)가 expand
+        main_frame.rowconfigure(8, weight=1)  # result_frame도 expand
 
         # 로고
         if PIL_AVAILABLE:
@@ -196,16 +194,16 @@ class GraduationDiagnosisApp:
         
         subtitle_label = tk.Label(
             main_frame,
-            text="Comprehensive Academic Diagnosis System with GPA Calculator",
-            font=("Arial", 12),
+            text="Diagnosis System with GPA Calculator",
+            font=("Arial", 11),
             fg=YONSEI_DARK_BLUE,
             bg='white'
         )
         subtitle_label.grid(row=2, column=0, pady=(0, 10))
 
         # 1. 기본 정보 + 목표 GPA
-        info_frame = ttk.LabelFrame(main_frame, text="1. Basic Information & Target GPA", padding="12")
-        info_frame.grid(row=3, column=0, sticky=(tk.W, tk.E), pady=5)
+        info_frame = ttk.LabelFrame(main_frame, text="1. Basic Information & Target GPA", padding="8")
+        info_frame.grid(row=3, column=0, sticky=(tk.W, tk.E), pady=3)
         
         ttk.Label(info_frame, text="Name:").grid(row=0, column=0, sticky=tk.W, padx=5)
         self.name_entry = ttk.Entry(info_frame, width=20, font=self.normal_font)
@@ -217,12 +215,12 @@ class GraduationDiagnosisApp:
         
         ttk.Label(info_frame, text="Target GPA:").grid(row=0, column=4, sticky=tk.W, padx=(20, 5))
         self.target_gpa_var = tk.StringVar(value="3.8")
-        target_spin = ttk.Spinbox(info_frame, from_=0.0, to=4.5, increment=0.1, textvariable=self.target_gpa_var, width=8)
+        target_spin = ttk.Spinbox(info_frame, from_=0.0, to=4.3, increment=0.1, textvariable=self.target_gpa_var, width=8)
         target_spin.grid(row=0, column=5, padx=5)
 
         # 2. 학기별 과목 입력 (Notebook)
-        semester_frame = ttk.LabelFrame(main_frame, text="2. Semester Courses & Grades", padding="12")
-        semester_frame.grid(row=4, column=0, sticky=(tk.W, tk.E, tk.N, tk.S), pady=5)
+        semester_frame = ttk.LabelFrame(main_frame, text="2. Semester Courses & Grades", padding="8")
+        semester_frame.grid(row=4, column=0, sticky=(tk.W, tk.E, tk.N, tk.S), pady=3)
         semester_frame.columnconfigure(0, weight=1)
         semester_frame.rowconfigure(0, weight=1)
         
@@ -246,7 +244,7 @@ class GraduationDiagnosisApp:
             listbox = tk.Listbox(
                 list_frame,
                 font=("Courier New", 9),
-                height=8,
+                height=12,
                 yscrollcommand=scrollbar.set
             )
             listbox.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
@@ -297,8 +295,8 @@ class GraduationDiagnosisApp:
             self.semester_frames[sem_name] = frame
 
         # 3. 진로 선택
-        career_frame = ttk.LabelFrame(main_frame, text="3. Career Path (Transfer/Double Major)", padding="12")
-        career_frame.grid(row=5, column=0, sticky=(tk.W, tk.E), pady=5)
+        career_frame = ttk.LabelFrame(main_frame, text="3. Career Path (Transfer/Double Major)", padding="8")
+        career_frame.grid(row=5, column=0, sticky=(tk.W, tk.E), pady=3)
         
         self.career_var = tk.StringVar(value="Major Track")
         careers = ["Major Track", "Urban Planning", "Architecture", "Integrated Design", "Industrial Engineering"]
@@ -308,7 +306,7 @@ class GraduationDiagnosisApp:
 
         # 4. 빠른 작업 버튼
         action_frame = ttk.Frame(main_frame)
-        action_frame.grid(row=6, column=0, pady=10)
+        action_frame.grid(row=6, column=0, pady=5)
 
         load_sample_btn = tk.Button(
             action_frame,
@@ -366,11 +364,11 @@ class GraduationDiagnosisApp:
             cursor="hand2",
             activebackground=BUTTON_HOVER_COLOR
         )
-        diagnose_btn.grid(row=7, column=0, pady=10, sticky=(tk.W, tk.E))
+        diagnose_btn.grid(row=7, column=0, pady=5, sticky=(tk.W, tk.E))
 
         # 6. 결과 표시
-        result_frame = ttk.LabelFrame(main_frame, text="Diagnosis Results", padding="12")
-        result_frame.grid(row=8, column=0, sticky=(tk.W, tk.E, tk.N, tk.S), pady=5)
+        result_frame = ttk.LabelFrame(main_frame, text="Diagnosis Results", padding="8")
+        result_frame.grid(row=8, column=0, sticky=(tk.W, tk.E, tk.N, tk.S), pady=3)
         result_frame.columnconfigure(0, weight=1)
         result_frame.rowconfigure(0, weight=1)
         main_frame.rowconfigure(8, weight=2)
@@ -378,7 +376,7 @@ class GraduationDiagnosisApp:
         self.result_text = scrolledtext.ScrolledText(
             result_frame,
             width=100,
-            height=15,
+            height=18,
             font=("Courier New", 8),
             wrap=tk.WORD,
             bg='#F8F9FA'
@@ -458,8 +456,9 @@ class GraduationDiagnosisApp:
         self.name_entry.delete(0, tk.END)
         self.id_entry.delete(0, tk.END)
         self.target_gpa_var.set("3.8")
-        
-        for sem_name in self.semesters_data.keys():
+
+        # Only clear semesters that have corresponding listboxes
+        for sem_name in self.semester_listboxes.keys():
             self.semesters_data[sem_name] = []
             self.refresh_semester_display(sem_name)
     
@@ -484,20 +483,23 @@ class GraduationDiagnosisApp:
         """자동 로드"""
         if not os.path.exists(self.save_file):
             return
-        
+
         try:
             with open(self.save_file, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-            
+
             self.name_entry.insert(0, data.get('name', ''))
             self.id_entry.insert(0, data.get('student_id', ''))
             self.target_gpa_var.set(str(data.get('target_gpa', 3.8)))
             self.career_var.set(data.get('career_path', 'Major Track'))
-            
-            self.semesters_data = data.get('semesters', self.semesters_data)
-            for sem_name in self.semesters_data.keys():
-                self.refresh_semester_display(sem_name)
-            
+
+            # Only load semesters that have corresponding listboxes
+            loaded_semesters = data.get('semesters', {})
+            for sem_name in self.semester_listboxes.keys():
+                if sem_name in loaded_semesters:
+                    self.semesters_data[sem_name] = loaded_semesters[sem_name]
+                    self.refresh_semester_display(sem_name)
+
             self.result_text.insert(1.0, "[INFO] Previous data loaded automatically.\n\n")
         except:
             pass
@@ -532,22 +534,26 @@ class GraduationDiagnosisApp:
         self.result_text.delete(1.0, tk.END)
         self.result_text.insert(1.0, result)
         
-        # 전공기초 경고
+        # 전공기초 경고 (팝업 대신 결과 텍스트 상단에 추가)
         all_courses = []
         for courses in self.semesters_data.values():
             all_courses.extend(courses)
         
         major_ok, _ = logic.check_major_foundation(all_courses)
         if not major_ok:
-            messagebox.showwarning(
-                "CRITICAL WARNING",
+            warning_msg = (
+                "="*70 + "\n"
+                "⚠️  CRITICAL WARNING - MAJOR FOUNDATION NOT TAKEN!\n"
+                "="*70 + "\n\n"
                 f"Dear {name},\n\n"
-                f"You have NOT taken any Major Foundation course!\n\n"
-                f"You MUST complete at least ONE before Sophomore year:\n"
+                f"You have NOT taken any Major Foundation course!\n"
+                f"You MUST complete at least ONE before Sophomore year:\n\n"
                 f"  • Social Environment Megastructure Planning\n"
                 f"  • Engineering Basic Design\n\n"
-                f"This is REQUIRED for advancement!"
+                f"This is REQUIRED for advancement!\n\n"
+                "="*70 + "\n\n"
             )
+            result = warning_msg + result
 
 
 def main():

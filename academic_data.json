@@ -2,7 +2,7 @@
     "name": "Student A",
     "student_id": "2025123456",
     "target_gpa": 3.8,
-    "career_path": "Industrial Engineering",
+    "career_path": "Major Track",
     "semesters": {
         "Semester 1": [
             {
@@ -77,8 +77,6 @@
                 "credits": 0.5,
                 "grade": "P"
             }
-        ],
-        "Semester 3": [],
-        "Semester 4": []
+        ]
     }
 }

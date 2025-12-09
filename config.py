@@ -1,23 +1,25 @@
-# ========== 성적 등급 시스템 ==========
+# 연세대학교 성적 등급
 GRADE_POINTS = {
-    'A+': 4.5, 'A0': 4.0, 'A-': 3.7,
+    'A+': 4.3, 'A0': 4.0, 'A-': 3.7,
     'B+': 3.3, 'B0': 3.0, 'B-': 2.7,
     'C+': 2.3, 'C0': 2.0, 'C-': 1.7,
     'D+': 1.3, 'D0': 1.0, 'D-': 0.7,
     'F': 0.0,
-    'P': None,  # Pass (학점 계산 제외)
-    'NP': None  # Non-Pass (학점 계산 제외)
+    'P': None,   # Pass
+    'NP': None,  # Non-Pass
+    'S': None,   # Satisfactory
+    'U': None    # Unsatisfactory
 }
 
-GRADE_LIST = ['A+', 'A0', 'A-', 'B+', 'B0', 'B-', 'C+', 'C0', 'C-', 'D+', 'D0', 'D-', 'F', 'P']
+GRADE_LIST = ['A+', 'A0', 'A-', 'B+', 'B0', 'B-', 'C+', 'C0', 'C-', 'D+', 'D0', 'D-', 'F', 'P', 'S']
 
-# ========== 전공기초 과목 ==========
+# 전공기초 과목
 MAJOR_FOUNDATION = {
     'Social Environment Megastructure Planning',
     'Engineering Basic Design'
 }
 
-# 한글명 매핑 (입력 편의성)
+# 한글명 매핑
 KOREAN_COURSE_NAMES = {
     '공학물리학및실험(1)': 'Engineering Physics and Lab(1)',
     '공학물리학및실험(2)': 'Engineering Physics and Lab(2)',
@@ -45,7 +47,7 @@ KOREAN_COURSE_NAMES = {
     '사회참여': 'Social Participation'
 }
 
-# ========== BSM (공학기초) 과목 ==========
+# BSM (공학기초) 과목
 BSM_MATH = {
     'Engineering Mathematics(1)', 'Engineering Mathematics(2)',
     'Engineering Mathematics(3)', 'Engineering Mathematics(4)',
@@ -64,14 +66,14 @@ BSM_INFO = {
     'Introduction to Data Science'
 }
 
-# ========== 교양필수 과목 ==========
+# 교양필수 과목
 REQUIRED_GENERAL = {
     'Writing': ['Writing', 'Advanced Writing'],
     'English': ['College English', 'Advanced English'],
     'Christianity': ['Christianity and Modern Society', 'Understanding Christianity', 'Faith and Learning']
 }
 
-# ========== 대학교양 카테고리 ==========
+# 대학교양 카테고리
 UNIVERSITY_GENERAL = {
     'Literature and Arts': [],
     'Values and Ethics': [],
@@ -79,7 +81,7 @@ UNIVERSITY_GENERAL = {
     'Region and World': []
 }
 
-# ========== 앞으로 들어야 할 과목 ==========
+# 앞으로 들어야 할 과목
 FUTURE_COURSES = {
     'General Foundation': {
         'Understanding Christianity': 3,
@@ -109,7 +111,7 @@ FUTURE_COURSES = {
     }
 }
 
-# ========== 2학년 필수 과목 ==========
+# 2학년 필수 과목
 SOPHOMORE_REQUIRED = {
     'Semester 1': {
         'Statics': 3,
@@ -120,7 +122,7 @@ SOPHOMORE_REQUIRED = {
     }
 }
 
-# ========== 전과/복전 필수과목 ==========
+# 전과/복전 필수과목
 TRANSFER_REQUIRED = {
     'Urban Planning': {
         'Urban Planning Theory': 3,
@@ -149,7 +151,7 @@ TRANSFER_REQUIRED = {
     }
 }
 
-# ========== 샘플 데이터 (성적 포함) ==========
+# 샘플 데이터
 STUDENT_SAMPLE_DATA = {
     'name': 'Student A',
     'student_id': '2025123456',
@@ -176,7 +178,7 @@ STUDENT_SAMPLE_DATA = {
     }
 }
 
-# ========== 과목별 학점 정보 ==========
+# 과목별 학점 정보
 COURSE_CREDITS = {
     # Math
     'Engineering Mathematics(1)': 3, 'Engineering Mathematics(2)': 3,
@@ -218,24 +220,24 @@ COURSE_CREDITS = {
 
 DEFAULT_CREDIT = 3
 
-# ========== BSM 권장 학점 ==========
+# BSM 권장 학점
 BSM_RECOMMENDED = {
     'Math': 6,      # Engineering Mathematics(1), (2)
     'Science': 6,   # Choose 2 from Physics/Chemistry/Biology
     'Info': 3       # Engineering Information Processing
 }
 
-# ========== 졸업 학점 요건 ==========
+# 졸업 학점 요건
 GRADUATION_CREDITS = {
     'Major': 65,
     'General': 39,
     'Total': 130
 }
 
-# ========== 재수강 추천 기준 ==========
-RETAKE_THRESHOLD = 3.0  # B0 이하 과목 재수강 추천
+# 재수강 추천 기준
+RETAKE_THRESHOLD = 3.0  # B0 이하
 
-# ========== GUI 카테고리 ==========
+# GUI 카테고리
 COMMON_COURSES = {
     'BSM - Mathematics': [
         'Engineering Mathematics(1)',
