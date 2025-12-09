@@ -1,0 +1,84 @@
+{
+    "name": "Student A",
+    "student_id": "2025123456",
+    "target_gpa": 3.8,
+    "career_path": "Industrial Engineering",
+    "semesters": {
+        "Semester 1": [
+            {
+                "course": "Engineering Physics and Lab(1)",
+                "credits": 4,
+                "grade": "B0"
+            },
+            {
+                "course": "Social Environment Megastructure Planning",
+                "credits": 3,
+                "grade": "P"
+            },
+            {
+                "course": "Engineering Biology and Lab(1)",
+                "credits": 4,
+                "grade": "B+"
+            },
+            {
+                "course": "University General (Region and World)",
+                "credits": 3,
+                "grade": "A+"
+            },
+            {
+                "course": "Engineering Mathematics(1)",
+                "credits": 3,
+                "grade": "B+"
+            },
+            {
+                "course": "Writing",
+                "credits": 3,
+                "grade": "A+"
+            },
+            {
+                "course": "Social Participation",
+                "credits": 1,
+                "grade": "P"
+            },
+            {
+                "course": "Chapel",
+                "credits": 0.5,
+                "grade": "P"
+            }
+        ],
+        "Semester 2": [
+            {
+                "course": "Engineering Physics and Lab(2)",
+                "credits": 4,
+                "grade": "B0"
+            },
+            {
+                "course": "Engineering Biology and Lab(2)",
+                "credits": 4,
+                "grade": "A0"
+            },
+            {
+                "course": "Engineering Mathematics(2)",
+                "credits": 3,
+                "grade": "B+"
+            },
+            {
+                "course": "Engineering Information Processing",
+                "credits": 3,
+                "grade": "A0"
+            },
+            {
+                "course": "University General (Language and Expression)",
+                "credits": 3,
+                "grade": "A0"
+            },
+            {
+                "course": "Chapel",
+                "credits": 0.5,
+                "grade": "P"
+            }
+        ],
+        "Semester 3": [],
+        "Semester 4": []
+    }
+}
