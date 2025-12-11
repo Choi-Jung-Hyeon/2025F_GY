@@ -18,21 +18,21 @@ BUTTON_HOVER_COLOR = "#004A99"
 
 
 class CourseInputDialog:
-    """과목 추가/수정 다이얼로그"""
+    # 과목 추가/수정 다이얼로그
     def __init__(self, parent, course_data=None):
         self.result = None
         self.dialog = tk.Toplevel(parent)
         self.dialog.title("Add/Edit Course")
-        self.dialog.geometry("500x300")
+        self.dialog.geometry("600x300")
         self.dialog.resizable(False, False)
         self.dialog.transient(parent)
         self.dialog.grab_set()
-        
+
         # 중앙 배치
         self.dialog.update_idletasks()
-        x = (self.dialog.winfo_screenwidth() // 2) - (500 // 2)
+        x = (self.dialog.winfo_screenwidth() // 2) - (600 // 2)
         y = (self.dialog.winfo_screenheight() // 2) - (300 // 2)
-        self.dialog.geometry(f"500x300+{x}+{y}")
+        self.dialog.geometry(f"600x300+{x}+{y}")
         
         self.create_widgets(course_data)
         
@@ -41,8 +41,8 @@ class CourseInputDialog:
         main_frame.pack(fill=tk.BOTH, expand=True)
         
         # 과목명
-        ttk.Label(main_frame, text="Course Name:", font=("Arial", 10, "bold")).grid(row=0, column=0, sticky=tk.W, pady=10)
-        self.course_combo = ttk.Combobox(main_frame, width=40, font=("Arial", 10))
+        ttk.Label(main_frame, text="Course Name:", font=("Arial", 12, "bold")).grid(row=0, column=0, sticky=tk.W, pady=10)
+        self.course_combo = ttk.Combobox(main_frame, width=40, font=("Arial", 11))
         all_courses = []
         for courses_list in config.COMMON_COURSES.values():
             all_courses.extend(courses_list)
@@ -50,14 +50,14 @@ class CourseInputDialog:
         self.course_combo.grid(row=0, column=1, pady=10, padx=10)
         
         # 학점
-        ttk.Label(main_frame, text="Credits:", font=("Arial", 10, "bold")).grid(row=1, column=0, sticky=tk.W, pady=10)
+        ttk.Label(main_frame, text="Credits:", font=("Arial", 12, "bold")).grid(row=1, column=0, sticky=tk.W, pady=10)
         self.credits_var = tk.StringVar(value="3")
         credits_spin = ttk.Spinbox(main_frame, from_=0.5, to=4, increment=0.5, textvariable=self.credits_var, width=10)
         credits_spin.grid(row=1, column=1, sticky=tk.W, pady=10, padx=10)
         
         # 성적
-        ttk.Label(main_frame, text="Grade:", font=("Arial", 10, "bold")).grid(row=2, column=0, sticky=tk.W, pady=10)
-        self.grade_combo = ttk.Combobox(main_frame, width=10, font=("Arial", 10))
+        ttk.Label(main_frame, text="Grade:", font=("Arial", 12, "bold")).grid(row=2, column=0, sticky=tk.W, pady=10)
+        self.grade_combo = ttk.Combobox(main_frame, width=10, font=("Arial", 11))
         self.grade_combo['values'] = config.GRADE_LIST
         self.grade_combo.current(0)
         self.grade_combo.grid(row=2, column=1, sticky=tk.W, pady=10, padx=10)
@@ -123,16 +123,16 @@ class GraduationDiagnosisApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Yonsei CE - Comprehensive Academic Diagnosis System")
-        self.root.geometry("1100x850")
-        self.root.minsize(900, 700)  # 최소 크기 설정
+        self.root.geometry("1100x1400")
+        self.root.minsize(900, 1000)  # 최소 크기 설정
         self.root.resizable(True, True)
         self.root.configure(bg='white')
 
         # 폰트
-        self.title_font = ("Arial", 18, "bold")
-        self.subtitle_font = ("Arial", 14, "bold")
-        self.normal_font = ("Arial", 10)
-        self.small_font = ("Arial", 9)
+        self.title_font = ("Arial", 22, "bold")
+        self.subtitle_font = ("Arial", 16, "bold")
+        self.normal_font = ("Arial", 12)
+        self.small_font = ("Arial", 11)
 
         self.setup_styles()
         
@@ -157,7 +157,7 @@ class GraduationDiagnosisApp:
                        foreground=YONSEI_BLUE,
                        background='white')
         style.configure('TNotebook', background='white')
-        style.configure('TNotebook.Tab', font=("Arial", 10, "bold"))
+        style.configure('TNotebook.Tab', font=("Arial", 12, "bold"))
         
     def create_widgets(self):
         main_frame = ttk.Frame(self.root, padding="15")
@@ -186,16 +186,16 @@ class GraduationDiagnosisApp:
         title_label = tk.Label(
             main_frame,
             text="Yonsei University - Civil & Environmental Engineering",
-            font=("Arial", 15, "bold"),
+            font=("Arial", 17, "bold"),
             fg=YONSEI_BLUE,
             bg='white'
         )
         title_label.grid(row=1, column=0, pady=(0, 3))
-        
+
         subtitle_label = tk.Label(
             main_frame,
             text="Diagnosis System with GPA Calculator",
-            font=("Arial", 11),
+            font=("Arial", 13),
             fg=YONSEI_DARK_BLUE,
             bg='white'
         )
@@ -243,7 +243,7 @@ class GraduationDiagnosisApp:
             
             listbox = tk.Listbox(
                 list_frame,
-                font=("Courier New", 9),
+                font=("Courier New", 11),
                 height=12,
                 yscrollcommand=scrollbar.set
             )
@@ -258,39 +258,39 @@ class GraduationDiagnosisApp:
             
             add_btn = tk.Button(
                 btn_frame,
-                text="Add Course",
+                text="Add",
                 command=lambda s=sem_name: self.add_course(s),
-                font=self.normal_font,
+                font=("Arial", 11, "bold"),
                 bg=YONSEI_LIGHT_BLUE,
                 fg='white',
-                padx=10,
+                padx=15,
                 pady=5
             )
-            add_btn.pack(side=tk.LEFT, padx=5)
-            
+            add_btn.pack(side=tk.LEFT, padx=4)
+
             edit_btn = tk.Button(
                 btn_frame,
-                text="Edit Selected",
+                text="Edit",
                 command=lambda s=sem_name: self.edit_course(s),
-                font=self.normal_font,
+                font=("Arial", 11, "bold"),
                 bg='#4A90E2',
                 fg='white',
-                padx=10,
+                padx=15,
                 pady=5
             )
-            edit_btn.pack(side=tk.LEFT, padx=5)
-            
+            edit_btn.pack(side=tk.LEFT, padx=4)
+
             delete_btn = tk.Button(
                 btn_frame,
-                text="Delete Selected",
+                text="Delete",
                 command=lambda s=sem_name: self.delete_course(s),
-                font=self.normal_font,
+                font=("Arial", 11, "bold"),
                 bg='#E74C3C',
                 fg='white',
-                padx=10,
+                padx=15,
                 pady=5
             )
-            delete_btn.pack(side=tk.LEFT, padx=5)
+            delete_btn.pack(side=tk.LEFT, padx=4)
             
             self.semester_frames[sem_name] = frame
 
@@ -377,14 +377,14 @@ class GraduationDiagnosisApp:
             result_frame,
             width=100,
             height=18,
-            font=("Courier New", 8),
+            font=("Courier New", 10),
             wrap=tk.WORD,
             bg='#F8F9FA'
         )
         self.result_text.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
 
     def refresh_semester_display(self, semester_name):
-        """학기 리스트박스 새로고침"""
+        # 학기 리스트박스 새로고침
         listbox = self.semester_listboxes[semester_name]
         listbox.delete(0, tk.END)
         
@@ -394,7 +394,7 @@ class GraduationDiagnosisApp:
             listbox.insert(tk.END, display_text)
     
     def add_course(self, semester_name):
-        """과목 추가"""
+        # 과목 추가
         dialog = CourseInputDialog(self.root)
         self.root.wait_window(dialog.dialog)
         
@@ -403,7 +403,7 @@ class GraduationDiagnosisApp:
             self.refresh_semester_display(semester_name)
     
     def edit_course(self, semester_name):
-        """과목 수정"""
+        # 과목 수정
         listbox = self.semester_listboxes[semester_name]
         selection = listbox.curselection()
         
@@ -422,7 +422,7 @@ class GraduationDiagnosisApp:
             self.refresh_semester_display(semester_name)
     
     def delete_course(self, semester_name):
-        """과목 삭제"""
+        # 과목 삭제
         listbox = self.semester_listboxes[semester_name]
         selection = listbox.curselection()
         
@@ -438,7 +438,7 @@ class GraduationDiagnosisApp:
             self.refresh_semester_display(semester_name)
     
     def load_sample_data(self):
-        """샘플 데이터 로드"""
+        # 샘플 데이터 로드
         self.clear_all_data()
         
         self.name_entry.insert(0, config.STUDENT_SAMPLE_DATA['name'])
@@ -452,7 +452,7 @@ class GraduationDiagnosisApp:
         messagebox.showinfo("Success", "Sample data loaded successfully!")
     
     def clear_all_data(self):
-        """모든 데이터 초기화"""
+        # 모든 데이터 초기화
         self.name_entry.delete(0, tk.END)
         self.id_entry.delete(0, tk.END)
         self.target_gpa_var.set("3.8")
@@ -463,7 +463,7 @@ class GraduationDiagnosisApp:
             self.refresh_semester_display(sem_name)
     
     def save_data(self):
-        """데이터 저장"""
+        # 데이터 저장
         data = {
             'name': self.name_entry.get().strip(),
             'student_id': self.id_entry.get().strip(),
@@ -480,7 +480,7 @@ class GraduationDiagnosisApp:
             messagebox.showerror("Error", f"Failed to save:\n{str(e)}")
     
     def auto_load_data(self):
-        """자동 로드"""
+        # 자동 로드
         if not os.path.exists(self.save_file):
             return
 
@@ -505,7 +505,7 @@ class GraduationDiagnosisApp:
             pass
     
     def run_diagnosis(self):
-        """진단 실행"""
+        # 진단 실행
         name = self.name_entry.get().strip()
         student_id = self.id_entry.get().strip()
         

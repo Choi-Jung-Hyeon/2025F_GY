@@ -2,10 +2,8 @@ import config
 
 
 def calculate_gpa(courses_with_grades):
-    """
-    GPA 계산
-    courses_with_grades: [{'course': name, 'credits': n, 'grade': 'A+'}, ...]
-    """
+    # GPA 계산
+    # courses_with_grades: [{'course': name, 'credits': n, 'grade': 'A+'}, ...]
     total_points = 0.0
     total_credits = 0.0
     
@@ -28,12 +26,12 @@ def calculate_gpa(courses_with_grades):
 
 
 def calculate_semester_gpa(semester_courses):
-    """학기별 GPA 계산"""
+    # 학기별 GPA 계산
     return calculate_gpa(semester_courses)
 
 
 def calculate_cumulative_gpa(all_semesters):
-    """전체 누적 GPA 계산"""
+    # 전체 누적 GPA 계산
     all_courses = []
     for semester_courses in all_semesters.values():
         all_courses.extend(semester_courses)
@@ -41,12 +39,12 @@ def calculate_cumulative_gpa(all_semesters):
 
 
 def calculate_total_credits(courses_with_grades):
-    """총 이수 학점 계산"""
+    # 총 이수 학점 계산
     return sum(item['credits'] for item in courses_with_grades)
 
 
 def recommend_retake_courses(courses_with_grades):
-    """재수강 추천 과목 찾기 - B0 이하, 전공 필수 교양"""
+    # 재수강 추천 과목 찾기 - B0 이하, 전공 필수 교양
     retake_candidates = []
     
     for item in courses_with_grades:
@@ -77,10 +75,8 @@ def recommend_retake_courses(courses_with_grades):
 
 
 def simulate_retake(all_semesters, retake_plan):
-    """
-    재수강 시뮬레이션
-    retake_plan: [{'course': name, 'new_grade': 'A0', 'semester': 'Semester 1'}, ...]
-    """
+    # 재수강 시뮬레이션
+    # retake_plan: [{'course': name, 'new_grade': 'A0', 'semester': 'Semester 1'}, ...]
     simulated_semesters = {}
     
     for sem_name, courses in all_semesters.items():
@@ -103,7 +99,7 @@ def simulate_retake(all_semesters, retake_plan):
 
 
 def calculate_required_next_gpa(current_gpa, current_credits, target_gpa, next_credits):
-    """다음 학기에 필요한 최소 GPA 계산"""
+    # 다음 학기에 필요한 최소 GPA 계산
     if next_credits == 0:
         return current_gpa
     
@@ -114,7 +110,7 @@ def calculate_required_next_gpa(current_gpa, current_credits, target_gpa, next_c
 
 
 def check_major_foundation(courses_list):
-    """전공기초 이수 여부 확인"""
+    # 전공기초 이수 여부 확인
     taken_courses = {item['course'] for item in courses_list}
     taken_foundation = taken_courses & config.MAJOR_FOUNDATION
     
@@ -126,7 +122,7 @@ def check_major_foundation(courses_list):
 
 
 def check_bsm_status(courses_list):
-    """BSM 이수 현황 확인"""
+    # BSM 이수 현황 확인
     taken_courses = {item['course'] for item in courses_list}
     
     math_courses = taken_courses & config.BSM_MATH
@@ -155,7 +151,7 @@ def check_bsm_status(courses_list):
 
 
 def check_general_education(courses_list):
-    """교양필수 이수 확인"""
+    # 교양필수 이수 확인
     taken_courses = {item['course'] for item in courses_list}
     results = {}
     messages = []
@@ -174,7 +170,7 @@ def check_general_education(courses_list):
 
 
 def generate_future_courses_recommendation(taken_courses_list):
-    """앞으로 들어야 할 과목 추천"""
+    # 앞으로 들어야 할 과목 추천
     taken_set = {item['course'] for item in taken_courses_list}
     
     result = "\n[FUTURE COURSES TO TAKE]\n"
@@ -204,7 +200,7 @@ def generate_future_courses_recommendation(taken_courses_list):
 
 
 def generate_comprehensive_report(student_name, student_id, all_semesters, target_gpa=None, target_major=None):
-    """종합 진단 리포트 생성"""
+    # 종합 진단 리포트 생성
     result = "="*70 + "\n"
     result += f"  COMPREHENSIVE ACADEMIC DIAGNOSIS FOR {student_name} ({student_id})\n"
     result += "="*70 + "\n\n"
