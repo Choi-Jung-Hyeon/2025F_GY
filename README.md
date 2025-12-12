@@ -3,6 +3,15 @@
 ## 프로젝트 소개
 건설환경공학과 학생의 성적, GPA, 재수강 시뮬레이션, 졸업 요건을 종합적으로 진단하는 학업 관리 시스템입니다.
 
+## 주요 기능
+- 학기별 과목 및 성적 관리
+- GPA 자동 계산 (학기별/누적)
+- 재수강 추천 및 시뮬레이션
+- 졸업 요건 진단 (전공기초, BSM, 교양필수)
+- 목표 GPA 달성을 위한 필요 학점 계산
+- 전과/복수전공 요건 안내
+- 데이터 자동 저장/로드
+
 ## 실행 방법
 
 ### 필요 환경
@@ -13,11 +22,11 @@
 ### 실행 명령어
 ```bash
 # 기본 실행
-python main.py
+python3 main.py
 
 # Pillow 설치 (로고 표시)
 pip install pillow
-python main.py
+python3 main.py
 ```
 
 ## 프로젝트 구조
@@ -126,102 +135,36 @@ generate_comprehensive_report(student_name, student_id, all_semesters,
 ##### CourseInputDialog
 과목 추가/수정 다이얼로그 창
 
-**구조:**
-```python
-class CourseInputDialog:
-    def __init__(self, parent, course_data=None)
-    def create_widgets(self, course_data)
-    def ok_clicked(self)
-```
-
 **기능:**
 - 과목명, 학점, 성적 입력
-- Combobox로 과목 선택 (config.COMMON_COURSES에서 로드)
+- Combobox로 과목 선택 및 성적 선택
 - Spinbox로 학점 입력 (0.5 ~ 4.0)
-- Combobox로 성적 선택 (config.GRADE_LIST)
-- OK/Cancel 버튼으로 확인/취소
-
-**데이터 흐름:**
-1. 사용자 입력 → `ok_clicked()`
-2. 검증 (과목명 필수, 학점 유효성)
-3. `self.result`에 저장: `{'course': name, 'credits': n, 'grade': grade}`
-4. 다이얼로그 닫기
-
----
 
 ##### GraduationDiagnosisApp
 메인 애플리케이션 클래스
 
-**구조:**
-```python
-class GraduationDiagnosisApp:
-    def __init__(self, root)
-    def setup_styles(self)
-    def create_widgets(self)
-    def refresh_semester_display(self, semester_name)
-    def add_course(self, semester_name)
-    def edit_course(self, semester_name)
-    def delete_course(self, semester_name)
-    def load_sample_data(self)
-    def clear_all_data(self)
-    def save_data(self)
-    def auto_load_data(self)
-    def run_diagnosis(self)
-```
-
-**주요 속성:**
-- `semesters_data`: 학기별 과목 데이터 딕셔너리
-  ```python
-  {
-      'Semester 1': [{'course': '...', 'credits': 3, 'grade': 'A+'}, ...],
-      'Semester 2': [...]
-  }
-  ```
-- `semester_listboxes`: 학기별 Listbox 위젯 딕셔너리
-- `save_file`: 저장 파일명 (`academic_data.json`)
+**주요 특징:**
+- Canvas 기반 전체 스크롤 지원 (마우스 휠 스크롤 가능)
+- 최적화된 폰트 크기 (가독성 및 공간 효율성)
+- 고정 크기 결과 창 (15줄)
+- 자동 데이터 저장/로드
 
 **주요 메서드:**
 
-1. **setup_styles()**
-   - ttk 위젯 스타일 설정
-   - 폰트, 색상, 테마 구성
-
-2. **create_widgets()**
-   - GUI 구성 요소 생성
-   - 6개 섹션으로 구성:
+1. **create_widgets()**
+   - Canvas와 Scrollbar를 사용한 스크롤 가능 UI
+   - 6개 섹션 구성:
      1. 기본 정보 입력 (이름, 학번, 목표 GPA)
      2. 학기별 과목 입력 (Notebook + Listbox)
-     3. 진로 선택 (Radiobutton)
-     4. 빠른 작업 버튼 (Load Sample, Clear, Save)
+     3. 진로 선택 (전과/복전)
+     4. 빠른 작업 버튼
      5. 진단 버튼
-     6. 결과 표시 (ScrolledText)
+     6. 결과 표시 (ScrolledText, 15줄 고정)
 
-3. **refresh_semester_display(semester_name)**
-   - Listbox 업데이트
-   - 형식: `"과목명 (45자) | 학점 | 성적"`
-
-4. **add_course(semester_name)**
-   - CourseInputDialog 생성
-   - 결과를 `semesters_data`에 추가
-   - Listbox 새로고침
-
-5. **edit_course(semester_name)**
-   - 선택된 과목 수정
-   - 기존 데이터로 CourseInputDialog 초기화
-   - 결과로 데이터 업데이트
-
-6. **delete_course(semester_name)**
-   - 선택된 과목 삭제
-   - 확인 다이얼로그 표시
-
-7. **save_data() / auto_load_data()**
-   - JSON 형식으로 저장/로드
-   - 프로그램 시작 시 자동 로드
-
-8. **run_diagnosis()**
-   - `logic.generate_comprehensive_report()` 호출
-   - 결과를 ScrolledText에 표시
+2. **run_diagnosis()**
+   - logic.generate_comprehensive_report() 호출
    - 전공기초 미이수 시 경고 메시지 추가
+   - 결과를 ScrolledText에 표시
 
 ---
 
@@ -292,43 +235,19 @@ User clicks "Save Data"
 
 ---
 
-## GUI 레이아웃
+## UI 특징
 
-```
-┌──────────────────────────────────────────────────┐
-│ [Logo]                                           │
-│ Yonsei University - Civil & Environmental Eng.   │
-│ Diagnosis System with GPA Calculator             │
-├──────────────────────────────────────────────────┤
-│ 1. Basic Information & Target GPA                │
-│    Name: [____] ID: [____] Target GPA: [3.8]     │
-├──────────────────────────────────────────────────┤
-│ 2. Semester Courses & Grades                     │
-│ ┌────────────────────────────────────────────┐   │
-│ │ [Semester 1] [Semester 2]                  │   │
-│ ├────────────────────────────────────────────┤   │
-│ │ Engineering Math(1)     │ 3.0 cr │ A+     │   │
-│ │ Engineering Physics(1)  │ 4.0 cr │ B0     │   │
-│ │                                            │   │
-│ │ [Add] [Edit] [Delete]                      │   │
-│ └────────────────────────────────────────────┘   │
-├──────────────────────────────────────────────────┤
-│ 3. Career Path                                   │
-│    ◉ Major Track  ○ Urban Planning  ○ Other      │
-├──────────────────────────────────────────────────┤
-│ [Load Sample Data] [Clear All] [Save Data]       │
-├──────────────────────────────────────────────────┤
-│ [RUN COMPREHENSIVE DIAGNOSIS]                    │
-├──────────────────────────────────────────────────┤
-│ Diagnosis Results:                               │
-│ ┌────────────────────────────────────────────┐   │
-│ │ 【SEMESTER GPA】                          │   │
-│ │ Semester 1: GPA 3.64 / 20.5 credits       │   │
-│ │ Cumulative GPA: 3.59 / 38.0 credits       │   │
-│ │ ...                                        │   │
-│ └────────────────────────────────────────────┘   │
-└──────────────────────────────────────────────────┘
-```
+- **전체 스크롤 지원**: Canvas 기반으로 마우스 휠 스크롤 가능
+- **최적화된 폰트**: 가독성과 공간 효율성을 고려한 폰트 크기
+- **고정 결과창**: Diagnosis Results는 15줄로 고정, 내부 스크롤바 제공
+- **자동 저장/로드**: 프로그램 종료 시 자동 저장, 시작 시 자동 로드
+- **섹션 구성**:
+  1. 기본 정보 입력 (이름, 학번, 목표 GPA)
+  2. 학기별 과목 관리 (Add/Edit/Delete)
+  3. 진로 선택 (전과/복수전공)
+  4. 작업 버튼 (샘플 로드, 전체 삭제, 저장)
+  5. 진단 실행 버튼
+  6. 결과 표시
 
 ---
 
